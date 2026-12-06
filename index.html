@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JkworldTechSolutions</title>
+<meta name="description" content="JkworldTechSolutions builds digital products: Margin Notes (long-form publishing), Hitgram (AI health and fitness with IRA voice AI) and ViralClip (AI clipping for gaming videos).">
+<meta name="theme-color" content="#f4f9ff">
+<link rel="icon" href="mark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, cinematic, founder-built — a studio launching worlds.
+   IDEA: the logo's orbit — the JK globe at the centre of a small solar system; each product is a world in orbit.
+   PICTURE: a live starfield with three product planets circling the real logo on tilted orbits; every product shown as a working demo.
+   COLOUR and TYPE: light sky #f4f9ff and ice #e6f1ff, logo navy #0a1838 for text, signal blue #2f7dff, accent #1a6bd6; product hues blue / green / pink. Libre Caslon (the logo's serif) + Inter.
+   LAYOUT: full-screen hero, marquee, three alternating product showcases, build process, roadmap, about, contact, footer. One light palette in every theme. */
+:root{color-scheme:light;--bg:#f4f9ff;--bg2:#e6f1ff;--card:rgba(255,255,255,.74);--line:rgba(47,110,200,.17);--ink:#0a1838;--mute:#4a6088;--blue:#2f7dff;--glow:#1a6bd6;--green:#12a865;--pink:#e0306a;--gold:#d99a00}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:'Libre Caslon Text',Georgia,serif;font-weight:700;line-height:1.06;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}a{color:inherit}img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(64px,9vw,128px) max(5vw,16px);position:relative}
+.sec-h{font-size:clamp(34px,4.6vw,52px)}
+.sub{color:var(--mute);font-size:17px;max-width:40em;margin-top:16px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;color:#fff;transition:transform .25s,box-shadow .25s,border-color .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-glow{background:linear-gradient(135deg,#2f8cff,#1a5fd6);box-shadow:0 10px 30px -8px rgba(47,140,255,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-glow:hover{box-shadow:0 14px 40px -6px rgba(108,196,255,.85),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-ghost{background:rgba(255,255,255,.8);color:var(--ink);border-color:var(--line);backdrop-filter:blur(8px)}
+.btn-ghost:hover{border-color:var(--glow);color:var(--glow)}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:8px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);position:relative;overflow:hidden;box-shadow:0 18px 50px -26px rgba(30,80,170,.35)}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,-40%),rgba(47,125,255,.12),transparent 60%);opacity:0;transition:opacity .3s}
+.spot:hover::after{opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--blue),var(--glow),var(--green));z-index:60}
+.nav{position:fixed;top:0;left:0;right:0;z-index:55;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(244,249,255,.85);backdrop-filter:blur(16px);border-bottom-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:84px;height:42px;object-fit:contain}
+.brand b{font-family:'Libre Caslon Text',serif;font-size:19px}.brand b span{color:var(--glow)}
+.links{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+.links a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;padding:10px 13px;border-radius:999px;transition:color .2s,background .2s}
+.links a:hover,.links a.on{color:var(--ink);background:rgba(47,125,255,.1)}
+.links .btn{min-height:40px;padding:0 18px;margin-left:8px;color:#fff}
+@media(max-width:900px){.links{width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.links a{flex:none}.links .btn{display:none}}
+</style>
+<div class="prog" id="prog"></div>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="JkworldTechSolutions home"><img src="mark.webp" alt=""><b>Jkworld<span>Tech</span>Solutions</b></a>
+    <nav class="links" aria-label="Primary">
+      <a href="#margin-notes">Margin Notes</a><a href="#hitgram">Hitgram</a><a href="#viralclip">ViralClip</a><a href="#roadmap">Roadmap</a><a href="#about">About</a><a href="#contact">Contact</a>
+      <a class="btn btn-glow" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{min-height:100svh;display:flex;align-items:center;padding-top:110px;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 70% 45%,rgba(120,185,255,.38),transparent 70%),radial-gradient(ellipse 50% 40% at 10% 90%,rgba(120,230,190,.22),transparent 70%),var(--bg)}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:#1f4a94;background:rgba(255,255,255,.8);border:1px solid var(--line);padding:7px 14px;border-radius:999px;margin-bottom:22px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-family:'Libre Caslon Display',Georgia,serif;font-weight:400;font-size:clamp(42px,6vw,76px);line-height:1.02}
+.rot{display:block;height:1.1em;overflow:hidden;color:var(--glow);font-style:italic;font-family:'Libre Caslon Text',serif;font-size:.62em;margin-top:14px}
+.rot span{display:block;animation:roll 9s infinite}
+@keyframes roll{0%,28%{transform:translateY(0)}33%,61%{transform:translateY(-100%)}66%,94%{transform:translateY(-200%)}100%{transform:translateY(-300%)}}
+.hero .lead{font-size:18px;color:var(--mute);max-width:33em;margin:22px 0 32px}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.facts b{display:block;font-family:'Libre Caslon Text',serif;font-size:28px;color:var(--ink)}
+.facts span{font-size:14px;color:var(--mute)}
+.sys{position:relative;width:100%;aspect-ratio:1/.86}
+.sys svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.core{position:absolute;left:50%;top:50%;width:56%;transform:translate(-50%,-50%);z-index:5;filter:drop-shadow(0 0 30px rgba(255,255,255,.95)) drop-shadow(0 14px 34px rgba(47,125,255,.28));animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{filter:drop-shadow(0 0 40px rgba(255,255,255,1)) drop-shadow(0 18px 44px rgba(47,125,255,.4))}}
+.pl{position:absolute;left:0;top:0;display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap;will-change:transform;cursor:pointer}
+.pl i{flex:none;width:var(--s,34px);height:var(--s,34px);border-radius:50%;box-shadow:0 6px 18px -2px var(--c),inset -6px -8px 14px rgba(0,0,0,.35)}
+.pl em{font-style:normal;background:rgba(255,255,255,.92);border:1px solid var(--line);padding:5px 11px;border-radius:999px;backdrop-filter:blur(6px);transition:border-color .2s}
+.pl:hover em{border-color:var(--c)}
+.scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;width:26px;height:42px;border:2px solid var(--line);border-radius:14px}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--glow);animation:cue 1.8s infinite}
+@keyframes cue{to{transform:translateY(14px);opacity:0}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.sys{order:-1;max-width:560px;margin:0 auto}.scroll-cue{display:none}}
+@media(max-width:480px){.pl{font-size:12px}.pl em{padding:4px 8px}}
+</style>
+<section class="hero band" id="home">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="pill rv"><i></i>Innovate · Build · Empower</div>
+      <h1 class="rv">We build worlds people live in online.<span class="rot" aria-hidden="true"><span>for writers who publish.</span><span>for people getting fit.</span><span>for creators going viral.</span><span>for writers who publish.</span></span></h1>
+      <p class="lead rv">JkworldTechSolutions is an independent technology studio from Hyderabad, India. We design, code and launch our own products — and keep them orbiting closer to what people need.</p>
+      <div class="acts rv"><a class="btn btn-glow" href="#margin-notes">Explore our products →</a><a class="btn btn-ghost" href="#contact">Work with us</a></div>
+      <div class="facts rv"><div><b>3</b><span>products</span></div><div><b>2</b><span>live today</span></div><div><b>1</b><span>studio, end to end</span></div></div>
+    </div>
+    <div class="sys" id="sys" role="img" aria-label="The JkworldTechSolutions logo at the centre with Margin Notes, Hitgram and ViralClip orbiting it">
+      <svg id="orbits" aria-hidden="true"></svg>
+      <img class="core" src="logo.webp" alt="JkworldTechSolutions logo">
+      <a class="pl" href="#margin-notes" style="--c:#4da3ff;--s:38px"><i style="background:radial-gradient(circle at 32% 28%,#fff,#8cc2ff 30%,#2f6fe0 65%,#0b2a6b)"></i><em>Margin Notes</em></a>
+      <a class="pl" href="#hitgram" style="--c:#3ee08f;--s:34px"><i style="background:radial-gradient(circle at 32% 28%,#f0fff6,#6ff0ae 30%,#18a35e 65%,#06422a)"></i><em>Hitgram</em></a>
+      <a class="pl" href="#viralclip" style="--c:#ff5c8a;--s:30px"><i style="background:radial-gradient(circle at 32% 28%,#fff0f4,#ff8db0 30%,#e0306a 65%,#5a0b2a)"></i><em>ViralClip</em></a>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"></div>
+</section>
+
+<style>
+.marq{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:18px 0}
+.marq div{display:flex;gap:48px;width:max-content;animation:mq 38s linear infinite}
+.marq span{font-family:'Libre Caslon Text',serif;font-size:20px;color:#2a4a80;white-space:nowrap;display:flex;align-items:center;gap:48px}
+.marq span::after{content:"✦";color:var(--glow);font-size:14px}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="marq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+.prod{overflow:hidden}
+.prod::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;filter:blur(120px);opacity:.16;background:var(--pc);top:10%;left:var(--px,-10%);pointer-events:none}
+.prod .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:center;position:relative}
+.prod.flip .demo{order:2}
+.kick{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--pt);margin-bottom:14px}
+.kick i{width:22px;height:22px;border-radius:50%;background:var(--pc);box-shadow:0 0 18px var(--pc)}
+.prod h2{font-size:clamp(40px,5.4vw,64px)}
+.say{font-family:'Libre Caslon Text',serif;font-style:italic;font-size:21px;color:#2a4272;margin:10px 0 18px}
+.body{color:var(--mute);font-size:17px;max-width:36em}
+.feats{list-style:none;padding:0;margin:26px 0 30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px}
+.feats li{display:flex;gap:10px;font-size:15px;font-weight:500;color:#1c2f57}
+.feats li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:2px;transform:rotate(45deg);background:var(--pc);box-shadow:0 0 10px var(--pc)}
+.st{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;margin-left:10px;vertical-align:middle;background:color-mix(in srgb,var(--pc) 16%,transparent);color:var(--pt)}
+.url{font-size:14px;color:var(--mute);margin-top:14px}
+.demo{padding:clamp(14px,2vw,22px)}
+.tiny{font-size:13px;color:#5d7399;margin-top:12px;text-align:center}
+@media(max-width:900px){.prod .wrap{grid-template-columns:1fr}.prod.flip .demo{order:0}}
+@media(max-width:520px){.feats{grid-template-columns:1fr}}
+</style>
+
+<style>
+.win-top{display:flex;align-items:center;gap:7px;padding:4px 4px 14px}
+.win-top i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.win-top i:nth-child(2){background:#febc2e}.win-top i:nth-child(3){background:#28c840}
+.win-top span{flex:1;margin-left:10px;background:rgba(47,100,200,.08);border-radius:8px;font-size:12px;color:var(--mute);padding:5px 12px;text-align:center}
+.mn{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:14px;background:#fbf8f1;color:#1d1d1f;border-radius:14px;padding:16px;min-height:360px}
+.mn-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mn-head b{font-family:'Libre Caslon Text',serif;font-size:22px}.mn-head small{font-style:italic;color:#6b6b6b;font-family:'Libre Caslon Text',serif}
+.cats{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.cats button{flex:none;font:600 13px Inter,sans-serif;border:1px solid #e3dccd;background:#fff;color:#444;border-radius:999px;padding:7px 13px;cursor:pointer;min-height:34px;transition:all .2s}
+.cats button.on,.cats button:hover{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
+.feed{display:grid;gap:10px;align-content:start}
+.post{background:#fff;border:1px solid #eee6d6;border-radius:12px;padding:12px 14px;animation:pin .45s both}
+@keyframes pin{from{opacity:0;transform:translateY(10px)}}
+.post small{font-size:11px;font-weight:700;color:#2f6fe0}
+.post h4{font-size:16px;line-height:1.25;margin:3px 0 6px}
+.post p{font-size:12px;color:#777;display:flex;gap:10px;flex-wrap:wrap}
+.trend{border-left:1px solid #eadfcb;padding-left:14px}
+.trend b{font-size:12px;color:#888;display:block;margin-bottom:8px}
+.trend ol{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:t}
+.trend li{counter-increment:t;font-family:'Libre Caslon Text',serif;font-size:14px;line-height:1.3;display:grid;grid-template-columns:22px 1fr}
+.trend li::before{content:counter(t);font-size:20px;color:#d6cbb5}
+.trend li span{display:block;font-family:Inter;font-size:11px;color:#999;margin-top:2px}
+@media(max-width:560px){.mn{grid-template-columns:1fr}.trend{border:0;padding:0;border-top:1px solid #eadfcb;padding-top:12px}}
+</style>
+<section class="prod band" id="margin-notes" style="--pc:#4da3ff;--pt:#1f6fe0">
+  <div class="wrap">
+    <div class="demo glass spot rv">
+      <div class="win-top"><i></i><i></i><i></i><span>margin-notes.world</span></div>
+      <div class="mn">
+        <div class="mn-head"><b>Margin Notes</b><small>Stories worth sharing</small></div>
+        <div class="cats" id="cats" role="tablist" aria-label="Story categories"></div>
+        <div class="feed" id="feed" aria-live="polite"></div>
+        <aside class="trend"><b>Trending</b><ol id="trend"></ol></aside>
+      </div>
+      <p class="tiny">Click a category to filter. Sample stories for illustration.</p>
+    </div>
+    <div class="rv">
+      <div class="kick"><i></i>Publishing platform</div>
+      <h2>Margin Notes<span class="st">● Live</span></h2>
+      <p class="say">Stories worth sharing.</p>
+      <p class="body">Margin Notes is a place to read, write and discover long-form essays from writers around the world. There's no editorial queue and no approval step: write in a clean editor, press publish, and your story is live. Readers find it through categories, tags, a trending list and RSS.</p>
+      <ul class="feats">
+        <li>Instant publishing, no gatekeepers</li><li>Rich media editor</li>
+        <li>Categories from Essays to Science</li><li>Tag-based explore page</li>
+        <li>Trending stories and claps</li><li>Writer profiles and social layer</li>
+        <li>RSS feed and SEO built in</li><li>Installable as an app (PWA)</li>
+      </ul>
+      <div class="acts"><a class="btn btn-glow" href="https://margin-notes.world/" target="_blank" rel="noopener">Visit Margin Notes ↗</a></div>
+      <p class="url">margin-notes.world</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.hg-wrap{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;padding:12px 0}
+.phone{width:260px;border-radius:40px;background:#070d1c;border:7px solid #1c2740;padding:16px 16px 18px;box-shadow:0 34px 60px -26px rgba(20,50,110,.55),0 0 50px -22px rgba(62,224,143,.6);position:relative;color:#eef3ff}
+.phone::before{content:"";display:block;width:80px;height:20px;border-radius:12px;background:#000;margin:-4px auto 12px}
+.hi{font-size:12px;color:#8ea2c4}.nm{font-family:'Libre Caslon Text',serif;font-size:19px;margin-bottom:6px}
+.rings{width:160px;height:160px;margin:6px auto;display:block}
+.rings circle{fill:none;stroke-width:12;stroke-linecap:round}
+.rings .r{transition:stroke-dashoffset 2s cubic-bezier(.2,.7,.2,1)}
+.mx{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-size:11px;color:#8ea2c4;margin-top:4px}
+.mx b{display:block;font-size:17px;color:#fff;font-family:'Libre Caslon Text',serif}
+.mx div:nth-child(1) b{color:#6cc4ff}.mx div:nth-child(2) b{color:#3ee08f}.mx div:nth-child(3) b{color:#ffd166}
+.chat{width:min(100%,250px);display:grid;gap:10px}
+.bub{font-size:14px;padding:11px 14px;border-radius:16px;max-width:92%;opacity:0;transform:translateY(10px) scale(.96);transition:all .5s cubic-bezier(.2,.7,.2,1)}
+.bub.in{opacity:1;transform:none}
+.bub.me{justify-self:end;background:#2f8cff;color:#fff;border-bottom-right-radius:4px}
+.bub.ira{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.bub.ira small{display:flex;align-items:center;gap:6px;color:#0b8f55;font-weight:600;font-size:11px;margin-bottom:3px}
+.wave{display:inline-flex;gap:2px;align-items:center;height:12px}
+.wave i{width:2px;height:100%;border-radius:2px;background:var(--green);animation:wv 1s ease-in-out infinite}
+.wave i:nth-child(2){animation-delay:.15s}.wave i:nth-child(3){animation-delay:.3s}.wave i:nth-child(4){animation-delay:.45s}
+@keyframes wv{50%{transform:scaleY(.3)}}
+</style>
+<section class="prod band flip" id="hitgram" style="--pc:#3ee08f;--pt:#0b8f55;--px:55%">
+  <div class="wrap">
+    <div class="demo glass spot rv" id="hgDemo">
+      <div class="hg-wrap">
+        <div class="phone" role="img" aria-label="Hitgram app with activity rings for workouts, nutrition and water">
+          <div class="hi">Good morning</div><div class="nm">Build your best self</div>
+          <svg class="rings" viewBox="0 0 160 160" aria-hidden="true"><g transform="rotate(-90 80 80)">
+            <circle cx="80" cy="80" r="66" stroke="#16213a"/><circle class="r" cx="80" cy="80" r="66" stroke="#2f7dff" stroke-dasharray="415" stroke-dashoffset="415" data-to="95"/>
+            <circle cx="80" cy="80" r="49" stroke="#16213a"/><circle class="r" cx="80" cy="80" r="49" stroke="#3ee08f" stroke-dasharray="308" stroke-dashoffset="308" data-to="80"/>
+            <circle cx="80" cy="80" r="32" stroke="#16213a"/><circle class="r" cx="80" cy="80" r="32" stroke="#ffd166" stroke-dasharray="201" stroke-dashoffset="201" data-to="30"/>
+          </g></svg>
+          <div class="mx"><div><b data-n="45">0</b>min move</div><div><b data-n="1840">0</b>kcal</div><div><b data-n="6">0</b>glasses</div></div>
+        </div>
+        <div class="chat" id="chat">
+          <div class="bub me">IRA, log a 5 km run.</div>
+          <div class="bub ira"><small><span class="wave"><i></i><i></i><i></i><i></i></span>IRA</small>Logged — 5 km in 28 minutes. Your move ring is almost closed.</div>
+          <div class="bub me">What should I eat after?</div>
+          <div class="bub ira"><small><span class="wave"><i></i><i></i><i></i><i></i></span>IRA</small>Something with protein and carbs. Want me to add it to today's nutrition?</div>
+        </div>
+      </div>
+      <p class="tiny">Sample conversation and figures for illustration.</p>
+    </div>
+    <div class="rv">
+      <div class="kick"><i></i>Health &amp; fitness</div>
+      <h2>Hitgram<span class="st">● Live</span></h2>
+      <p class="say">Build your best self.</p>
+      <p class="body">Hitgram is an AI-powered health and fitness platform. Track workouts and nutrition in one place, follow your progress over time, and talk to IRA — Hitgram's voice AI — to log activity and ask questions hands-free. An Android app is on the way.</p>
+      <ul class="feats">
+        <li>IRA voice AI assistant</li><li>Workout tracking</li>
+        <li>Nutrition tracking</li><li>Health and progress dashboard</li>
+        <li>Social fitness community</li><li>Sign in with Google</li>
+      </ul>
+      <div class="acts"><a class="btn btn-glow" href="https://hitgram.vercel.app/dashboard" target="_blank" rel="noopener">Open Hitgram ↗</a></div>
+      <p class="url">hitgram.vercel.app · free sign-up</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.vc-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.vc-top b{font-size:14px}.vc-top span{font-size:13px;color:var(--mute)}
+.vc-stat{font-variant-numeric:tabular-nums}
+.tl{position:relative;height:96px;border-radius:12px;background:#eaf3ff;border:1px solid var(--line);display:flex;align-items:center;gap:2px;padding:0 8px;overflow:hidden}
+.tl i{flex:1;border-radius:2px;background:#b7cdf2;transition:background .3s}
+.tl i.hot{background:var(--pink);box-shadow:0 0 8px rgba(224,48,106,.5)}
+.ph{position:absolute;top:0;bottom:0;left:8px;width:2px;background:#0a1838;box-shadow:0 0 10px rgba(10,24,56,.4);opacity:0}
+.ph::before{content:"AI";position:absolute;top:4px;left:4px;font-size:10px;font-weight:700;color:#fff;background:var(--pink);padding:1px 5px;border-radius:4px}
+.tl-lab{display:flex;justify-content:space-between;font-size:11px;color:#6f84aa;margin-top:6px}
+.shorts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px;min-height:220px}
+.short{aspect-ratio:9/16;max-height:240px;justify-self:center;width:100%;max-width:130px;border-radius:16px;border:1px dashed var(--line);position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:9px;font-size:11px;font-weight:700;color:#fff;overflow:hidden}
+.short.made{border:2px solid rgba(255,255,255,.25);background:var(--g);animation:pop .6s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 20px 34px -14px rgba(20,50,110,.55)}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.8)}}
+.short .sc{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;font-size:10px}
+.short .sc em{font-style:normal;background:#000a;padding:2px 6px;border-radius:6px}
+.short .cap{background:#000c;padding:4px 6px;border-radius:6px;text-align:center;letter-spacing:.02em}
+.short .wait{margin:auto;color:#6f84aa;font-weight:500;text-align:center}
+.vc-ctrl{display:flex;justify-content:center;margin-top:16px}
+</style>
+<section class="prod band" id="viralclip" style="--pc:#ff5c8a;--pt:#d12a5e">
+  <div class="wrap">
+    <div class="demo glass spot rv" id="vcDemo">
+      <div class="vc-top"><b>stream_recording.mp4 · 2h 48m</b><span class="vc-stat" id="vcStat">Ready to scan</span></div>
+      <div class="tl" id="tl" aria-hidden="true"><div class="ph" id="ph"></div></div>
+      <div class="tl-lab"><span>0:00</span><span>1:24:00</span><span>2:48:00</span></div>
+      <div class="shorts" id="shorts"></div>
+      <div class="vc-ctrl"><button class="btn btn-ghost" id="vcRun" type="button">▶ Run AI clipping</button></div>
+      <p class="tiny">Interactive illustration of how ViralClip works.</p>
+    </div>
+    <div class="rv">
+      <div class="kick"><i></i>AI creator tool</div>
+      <h2>ViralClip<span class="st">◐ In development</span></h2>
+      <p class="say">Your best moments, clipped automatically.</p>
+      <p class="body">ViralClip is an AI auto-clipping platform for gamers and streamers. Drop in a 1–3 hour gameplay video or stream recording — BGMI, PUBG, GTA and more — and it finds the highlight moments, cuts them into vertical shorts and adds captions, ready for Shorts, Reels and TikTok.</p>
+      <ul class="feats">
+        <li>AI highlight detection</li><li>Auto vertical crop for shorts</li>
+        <li>Automatic captions from speech</li><li>Import by link: YouTube, Twitch, Kick</li>
+        <li>Built for long streams and VODs</li><li>Open to every creator</li>
+      </ul>
+      <p class="body" style="font-size:15px"><b style="color:var(--ink)">Coming next:</b> live clipping during streams, one-click posting to Shorts, Reels and TikTok, smarter AI picks, and a full vlog editor with timeline, captions, transitions and copyright-free music.</p>
+      <div class="acts" style="margin-top:26px"><a class="btn btn-glow" href="#contact" data-topic="ViralClip early access">Get early access</a><a class="btn btn-ghost" href="https://github.com/jkworld035/viralclip" target="_blank" rel="noopener">View on GitHub ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.how{background:linear-gradient(180deg,var(--bg),var(--bg2) 50%,var(--bg))}
+.how-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.step{padding:26px;transform-style:preserve-3d;transition:transform .2s}
+.step .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(47,125,255,.2),rgba(108,196,255,.1));border:1px solid var(--line);margin-bottom:18px}
+.step h3{font-size:22px;margin-bottom:8px}.step p{color:var(--mute);font-size:15px}
+.stack{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.stack span{font-size:13px;font-weight:600;color:#1f4a94;background:rgba(255,255,255,.85);border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+@media(max-width:1000px){.how-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.how-grid{grid-template-columns:1fr}}
+</style>
+<section class="how band" id="how">
+  <div class="wrap">
+    <h2 class="sec-h rv">How we build.</h2>
+    <p class="sub rv">Every product is made in-house, end to end, on a modern open stack.</p>
+    <div class="how-grid">
+      <div class="step glass spot tilt rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f7dff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="10" r="6"/><path d="M9 20h6M10 16v4M14 16v4"/></svg></div><h3>Idea</h3><p>Start from a real problem people we know actually have.</p></div>
+      <div class="step glass spot tilt rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f7dff" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 4v5"/></svg></div><h3>Design</h3><p>Shape a clean, fast experience before writing a line of code.</p></div>
+      <div class="step glass spot tilt rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f7dff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13 5l-2 14"/></svg></div><h3>Build</h3><p>Ship a working product, with AI where it removes real work.</p></div>
+      <div class="step glass spot tilt rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2f7dff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1 2-1 4-1 5 1 0 3 0 5-1M14 4c3 0 6 3 6 6l-7 7-6-6 7-7z"/><circle cx="15" cy="9" r="1.5"/></svg></div><h3>Launch</h3><p>Put it in front of real users, listen, and improve every week.</p></div>
+    </div>
+    <div class="stack rv"><span>Next.js</span><span>TypeScript</span><span>React</span><span>Tailwind</span><span>Supabase</span><span>PostgreSQL</span><span>Python · FastAPI</span><span>FFmpeg</span><span>Whisper AI</span><span>Vercel</span></div>
+  </div>
+</section>
+
+<style>
+.steps{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.steps::before{content:"";position:absolute;left:0;right:0;top:11px;height:2px;background:linear-gradient(90deg,var(--glow) 0 50%,rgba(120,160,230,.2) 50%)}
+.steps li{position:relative;padding:40px 20px 0 0}
+.steps li::before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid rgba(120,160,230,.4)}
+.steps li.done::before{background:var(--glow);border-color:var(--glow);box-shadow:0 0 18px var(--glow)}
+.steps li.next::before{border-color:var(--glow);animation:pulse 2s infinite}
+.steps small{font-size:13px;font-weight:600;color:var(--glow)}
+.steps b{display:block;font-family:'Libre Caslon Text',serif;font-size:22px;margin:4px 0 6px}
+.steps p{color:var(--mute);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:1fr}.steps::before{left:11px;right:auto;width:2px;top:0;bottom:0;height:auto;background:linear-gradient(180deg,var(--glow) 0 50%,rgba(120,160,230,.2) 50%)}.steps li{padding:0 0 30px 46px}}
+</style>
+<section class="band" id="roadmap">
+  <div class="wrap">
+    <h2 class="sec-h rv">Where we're heading.</h2>
+    <ol class="steps">
+      <li class="done rv"><small>Launched</small><b>Margin Notes</b><p>Live on its own domain, open to every writer.</p></li>
+      <li class="done rv"><small>Launched</small><b>Hitgram on the web</b><p>Live with IRA voice AI, workouts and nutrition.</p></li>
+      <li class="next rv"><small>Up next</small><b>Hitgram for Android</b><p>The full Hitgram experience as a mobile app.</p></li>
+      <li class="rv"><small>Coming</small><b>ViralClip launch</b><p>Public launch, then live clipping and direct posting.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.about{background:var(--bg2);border-block:1px solid var(--line)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
+.about p.t{color:var(--mute);font-size:17px;margin-top:16px}
+.founder{display:flex;gap:16px;align-items:center;margin-top:30px;padding:16px;border-radius:18px;background:rgba(255,255,255,.85);border:1px solid var(--line);max-width:420px}
+.founder i{width:58px;height:58px;border-radius:50%;background:#fff url(mark.webp) center/80% no-repeat;flex:none;border:1px solid var(--line);box-shadow:0 8px 20px -8px rgba(47,125,255,.5)}
+.founder b{display:block;font-size:17px}.founder span{color:var(--mute);font-size:14px}
+.vals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vals .glass{padding:24px;transition:transform .2s}
+.vals b{display:block;font-family:'Libre Caslon Text',serif;font-size:22px;margin-bottom:6px;color:var(--ink)}
+.vals span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.about .wrap{grid-template-columns:1fr}}
+@media(max-width:420px){.vals{grid-template-columns:1fr}}
+</style>
+<section class="about band" id="about">
+  <div class="wrap">
+    <div class="rv">
+      <h2 class="sec-h">Innovate. Build. Empower.</h2>
+      <p class="t">JkworldTechSolutions started with a simple belief: useful software should reach the people it's built for quickly, without walls in the way. So we build our own products end to end — idea, design, code, launch — and keep improving them in public.</p>
+      <p class="t">Our work spans publishing, health and creator tools today, and each new product is built on what the last one taught us.</p>
+      <div class="founder"><i aria-hidden="true"></i><div><b>Junaid Shaik</b><span>Founder · Hyderabad, Telangana, India</span></div></div>
+    </div>
+    <div class="vals">
+      <div class="glass spot tilt rv"><b>Innovate</b><span>Use AI where it removes real work, not for show.</span></div>
+      <div class="glass spot tilt rv"><b>Build</b><span>Ship working products and improve them every week.</span></div>
+      <div class="glass spot tilt rv"><b>Empower</b><span>Give writers, athletes and creators tools that are theirs.</span></div>
+      <div class="glass spot tilt rv"><b>Open</b><span>No gatekeepers — on our platforms or in how we work.</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,80px);align-items:start}
+.contact dl{margin:30px 0 0;display:grid;gap:18px}
+.contact dt{font-size:13px;color:var(--mute)}.contact dd{margin:2px 0 0;font-weight:600;font-size:17px}
+.contact dd a{color:var(--glow);text-decoration:none}
+form{padding:clamp(22px,3vw,34px);display:grid;gap:16px}
+label{font-size:14px;font-weight:600;display:grid;gap:7px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;transition:border-color .2s,box-shadow .2s}
+select option{background:#fff;color:#0a1838}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--glow);box-shadow:0 0 0 4px rgba(47,125,255,.15)}
+.err{color:#c92d2d;font-size:13px;font-weight:500;min-height:1em}
+.ok{font-weight:600;color:var(--green);min-height:1.3em}
+@media(max-width:900px){.contact .wrap{grid-template-columns:1fr}}
+</style>
+<section class="contact band" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <h2 class="sec-h">Let's build something.</h2>
+      <p class="sub">Questions about Margin Notes, Hitgram or ViralClip, partnerships, early access or press — send a note and we'll get back to you.</p>
+      <dl>
+        <div><dt>Email</dt><dd><a href="mailto:info@jkworldtechnologies.com">info@jkworldtechnologies.com</a></dd></div>
+        <div><dt>GitHub</dt><dd><a href="https://github.com/jkworld035" target="_blank" rel="noopener">github.com/jkworld035</a></dd></div>
+        <div><dt>Based in</dt><dd>Hyderabad, Telangana, India</dd></div>
+      </dl>
+    </div>
+    <form id="cf" class="glass rv" novalidate>
+      <label>Name<input id="fn" autocomplete="name"><span class="err" id="e-fn"></span></label>
+      <label>Email<input id="fe" type="email" autocomplete="email"><span class="err" id="e-fe"></span></label>
+      <label>Topic<select id="ft"><option>General enquiry</option><option>Margin Notes</option><option>Hitgram</option><option>ViralClip early access</option><option>Partnership</option><option>Press</option></select></label>
+      <label>Message<textarea id="fm" rows="4"></textarea><span class="err" id="e-fm"></span></label>
+      <button class="btn btn-glow" type="submit">Send message</button>
+      <p class="ok" id="fs" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:56px max(5vw,16px) 28px;background:radial-gradient(ellipse 60% 100% at 50% 100%,rgba(47,140,255,.16),transparent 70%),#e6f1ff;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;align-items:center}
+footer img{width:280px}
+footer nav{display:flex;gap:6px 20px;flex-wrap:wrap}
+footer nav a{text-decoration:none;font-size:15px;padding:8px 0}footer nav a:hover{color:var(--ink)}
+footer .copy{max-width:1240px;margin:36px auto 0;padding-top:20px;border-top:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<footer>
+  <div class="wrap">
+    <img src="logo.webp" alt="JkworldTechSolutions — Innovate, Build, Empower">
+    <nav aria-label="Footer"><a href="#margin-notes">Margin Notes</a><a href="#hitgram">Hitgram</a><a href="#viralclip">ViralClip</a><a href="#roadmap">Roadmap</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </div>
+  <div class="copy"><span>© 2026 JkworldTechSolutions. All rights reserved.</span><span>Made in Hyderabad, India</span></div>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* nav + progress + active link */
+  const nav = $('nav'), prog = $('prog'), navLinks = [...document.querySelectorAll('.links a[href^="#"]:not(.btn)')];
+  const onScroll = () => {
+    const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    nav.classList.toggle('solid', y > 20);
+    prog.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
+    let cur = '';
+    for (const a of navLinks) { const s = document.querySelector(a.getAttribute('href')); if (s && s.getBoundingClientRect().top < innerHeight * .4) cur = a.getAttribute('href'); }
+    navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === cur));
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* starfield */
+  const cv = $('stars'), cx = cv.getContext('2d');
+  let stars = [], mx = 0, my = 0, cw = 0, ch = 0;
+  const sizeStars = () => {
+    const d = Math.min(devicePixelRatio || 1, 2); cw = cv.clientWidth; ch = cv.clientHeight;
+    cv.width = cw * d; cv.height = ch * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    const n = Math.round(cw * ch / 5000);
+    stars = Array.from({ length: n }, () => ({ x: Math.random() * cw, y: Math.random() * ch, z: Math.random() * .9 + .1, t: Math.random() * 6 }));
+  };
+  const starRO = new ResizeObserver(sizeStars); starRO.observe(cv);
+  $('home').addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+  const drawStars = t => {
+    cx.clearRect(0, 0, cw, ch);
+    for (const s of stars) {
+      const x = (s.x + t * .006 * s.z - mx * 40 * s.z) % cw, y = s.y - my * 30 * s.z;
+      const a = .35 + .65 * Math.abs(Math.sin(t / 1400 + s.t)) * s.z;
+      cx.fillStyle = 'rgba(47,125,255,' + (a * .5).toFixed(2) + ')';
+      cx.beginPath(); cx.arc(x < 0 ? x + cw : x, y, s.z * 1.4, 0, 6.283); cx.fill();
+    }
+  };
+
+  /* orbit system */
+  const sys = $('sys'), osvg = $('orbits'), planets = [...sys.querySelectorAll('.pl')];
+  const orb = [{ rx: .47, ry: .17, rot: -14, sp: .00016, ph: 2.2 }, { rx: .38, ry: .13, rot: 20, sp: -.00022, ph: .4 }, { rx: .3, ry: .1, rot: -42, sp: .0003, ph: 4 }];
+  let SW = 0, SH = 0, paused = -1;
+  const sizeSys = () => {
+    SW = sys.clientWidth; SH = sys.clientHeight;
+    osvg.setAttribute('viewBox', '0 0 ' + SW + ' ' + SH);
+    osvg.innerHTML = '<defs><linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#2f7dff" stop-opacity=".05"/><stop offset=".7" stop-color="#2f7dff" stop-opacity=".7"/><stop offset="1" stop-color="#1a6bd6"/></linearGradient></defs>' +
+      orb.map((o, i) => '<ellipse cx="' + SW / 2 + '" cy="' + SH / 2 + '" rx="' + o.rx * SW + '" ry="' + o.ry * SW + '" transform="rotate(' + o.rot + ' ' + SW / 2 + ' ' + SH / 2 + ')" fill="none" stroke="' + (i ? '#5b8fe0' : 'url(#og)') + '" stroke-opacity="' + (i ? .45 : 1) + '" stroke-width="' + (i ? 1.2 : 2.2) + '"' + (i === 1 ? ' stroke-dasharray="3 7"' : '') + '/>').join('');
+  };
+  const sysRO = new ResizeObserver(sizeSys); sysRO.observe(sys);
+  planets.forEach((p, i) => { p.addEventListener('pointerenter', () => paused = i); p.addEventListener('pointerleave', () => paused = -1); });
+  const ang = orb.map(o => o.ph); let last = 0;
+  const drawSys = t => {
+    const dt = last ? Math.min(t - last, 50) : 16; last = t;
+    orb.forEach((o, i) => {
+      if (paused !== i && !RM) ang[i] += o.sp * dt;
+      const a = ang[i], r = o.rot * Math.PI / 180;
+      const ex = Math.cos(a) * o.rx * SW, ey = Math.sin(a) * o.ry * SW;
+      const x = SW / 2 + ex * Math.cos(r) - ey * Math.sin(r), y = SH / 2 + ex * Math.sin(r) + ey * Math.cos(r);
+      const front = Math.sin(a) > 0, sc = .78 + .3 * (Math.sin(a) + 1) / 2;
+      const p = planets[i], pw = p.offsetWidth, ps = parseFloat(getComputedStyle(p).getPropertyValue('--s')) || 34;
+      p.style.transform = 'translate(' + (x - ps / 2) + 'px,' + (y - p.offsetHeight / 2) + 'px) scale(' + sc.toFixed(3) + ')';
+      p.style.zIndex = front ? 6 : 2; p.style.opacity = front ? 1 : .7;
+    });
+  };
+  const loop = t => { drawStars(t); drawSys(t); if (!RM) requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+
+  /* marquee */
+  const words = ['Margin Notes', 'Hitgram', 'ViralClip', 'IRA voice AI', 'Stories worth sharing', 'Build your best self', 'AI auto-clipping', 'Innovate · Build · Empower'];
+  const half = words.map(w => '<span>' + w + '</span>').join('');
+  $('mq').innerHTML = half + half;
+
+  /* Margin Notes demo */
+  const cats = ['All', 'Essays', 'Technology', 'Health', 'Science', 'Culture'];
+  const posts = [
+    { c: 'Essays', t: 'Why the best ideas start in the margins', r: 6, k: 412 },
+    { c: 'Technology', t: 'Building a side project while working full time', r: 8, k: 356 },
+    { c: 'Health', t: 'What a year of daily walks taught me', r: 5, k: 298 },
+    { c: 'Science', t: 'The quiet maths behind your music playlist', r: 7, k: 241 },
+    { c: 'Culture', t: 'Chai, rain and the art of slow evenings', r: 4, k: 377 },
+    { c: 'Essays', t: 'On writing badly, every single day', r: 5, k: 189 },
+    { c: 'Technology', t: 'AI tools I actually use, and why', r: 9, k: 445 }
+  ];
+  let cat = 'All';
+  const renderMN = () => {
+    $('cats').innerHTML = cats.map(c => '<button type="button" role="tab" aria-selected="' + (c === cat) + '" class="' + (c === cat ? 'on' : '') + '" data-c="' + c + '">' + c + '</button>').join('');
+    const list = posts.filter(p => cat === 'All' || p.c === cat).slice(0, 3);
+    $('feed').innerHTML = list.map((p, i) => '<article class="post" style="animation-delay:' + i * .08 + 's"><small>' + p.c + '</small><h4>' + p.t + '</h4><p><span>' + p.r + ' min read</span><span>👏 ' + p.k + '</span></p></article>').join('');
+  };
+  $('cats').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cat = b.dataset.c; renderMN(); } });
+  $('trend').innerHTML = [...posts].sort((a, b) => b.k - a.k).slice(0, 4).map(p => '<li><div>' + p.t + '<span>' + p.c + ' · 👏 ' + p.k + '</span></div></li>').join('');
+  renderMN();
+
+  /* Hitgram demo */
+  let hgDone = false;
+  const runHG = () => {
+    if (hgDone) return; hgDone = true;
+    document.querySelectorAll('.rings .r').forEach(c => c.style.strokeDashoffset = c.dataset.to);
+    document.querySelectorAll('.mx b').forEach(b => {
+      const to = +b.dataset.n, t0 = performance.now();
+      const step = t => { const k = Math.min((t - t0) / 1800, 1), e = 1 - (1 - k) ** 3; b.textContent = Math.round(to * e).toLocaleString('en-IN'); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+    [...$('chat').children].forEach((b, i) => setTimeout(() => b.classList.add('in'), 500 + i * 900));
+  };
+
+  /* ViralClip demo */
+  const N = 64, bars = Array.from({ length: N }, (_, i) => 18 + Math.round(30 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .45))));
+  const hot = [[8, 12], [29, 34], [50, 54]];
+  [[9, 11], [30, 33], [51, 53]].forEach(([a, b]) => { for (let i = a; i <= b; i++) bars[i] = 70 + (i % 3) * 8; });
+  const tl = $('tl'), ph = $('ph');
+  tl.insertAdjacentHTML('beforeend', bars.map(h => '<i style="height:' + h + '%"></i>').join(''));
+  const barEls = [...tl.querySelectorAll('i')];
+  const clips = [
+    { cap: 'CLUTCH 1v4', d: '0:42', s: 96, g: 'linear-gradient(170deg,#ff5c8a,#6b1a8c 60%,#0a1838)' },
+    { cap: 'LAST CIRCLE WIN', d: '0:31', s: 91, g: 'linear-gradient(170deg,#4da3ff,#1d3d8f 60%,#0a1838)' },
+    { cap: 'NO WAY 😂', d: '0:55', s: 88, g: 'linear-gradient(170deg,#ffd166,#b45309 60%,#0a1838)' }
+  ];
+  const sh = $('shorts');
+  const resetVC = () => { sh.innerHTML = clips.map(() => '<div class="short"><span class="wait">Waiting for highlight…</span></div>').join(''); barEls.forEach(b => b.classList.remove('hot')); $('vcStat').textContent = 'Ready to scan'; ph.style.opacity = 0; };
+  let running = false;
+  const runVC = () => {
+    if (running) return; running = true; resetVC(); $('vcRun').disabled = true;
+    const t0 = performance.now(), D = RM ? 1 : 4200, made = new Set();
+    ph.style.opacity = 1;
+    const step = t => {
+      const k = Math.min((t - t0) / D, 1), idx = Math.floor(k * (N - 1));
+      ph.style.left = 'calc(8px + ' + (k * 100) + '% - ' + (k * 16) + 'px)';
+      const secs = Math.round(k * 10080); $('vcStat').textContent = 'Scanning ' + Math.floor(secs / 3600) + ':' + String(Math.floor(secs / 60) % 60).padStart(2, '0') + ' · ' + made.size + ' found';
+      hot.forEach(([a, b], h) => {
+        if (idx >= a) for (let i = a; i <= Math.min(b, idx); i++) barEls[i].classList.add('hot');
+        if (idx >= b && !made.has(h)) {
+          made.add(h); const c = clips[h], el = sh.children[h];
+          el.className = 'short made'; el.style.setProperty('--g', c.g);
+          el.innerHTML = '<div class="sc"><em>' + c.d + '</em><em>🔥 ' + c.s + '</em></div><span class="cap">' + c.cap + '</span>';
+        }
+      });
+      if (k < 1) requestAnimationFrame(step);
+      else { $('vcStat').textContent = 'Done · 3 shorts ready to post'; ph.style.opacity = 0; running = false; $('vcRun').disabled = false; $('vcRun').textContent = '↻ Run again'; }
+    };
+    requestAnimationFrame(step);
+  };
+  resetVC();
+  $('vcRun').addEventListener('click', runVC);
+  let vcAuto = false;
+
+  /* reveal + demo triggers */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    if (e.target.id === 'hgDemo') runHG();
+    if (e.target.id === 'vcDemo' && !vcAuto) { vcAuto = true; setTimeout(runVC, 500); }
+    io.unobserve(e.target);
+  }), { threshold: .2 });
+  document.querySelectorAll('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
+
+  /* spotlight + tilt */
+  document.querySelectorAll('.spot').forEach(el => el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect(); el.style.setProperty('--mx', e.clientX - r.left + 'px'); el.style.setProperty('--my', e.clientY - r.top + 'px');
+  }));
+  if (!RM && matchMedia('(hover:hover)').matches) document.querySelectorAll('.tilt').forEach(el => {
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.transform = 'perspective(800px) rotateX(' + (-y * 8) + 'deg) rotateY(' + (x * 10) + 'deg) translateY(-4px)'; });
+    el.addEventListener('pointerleave', () => el.style.transform = '');
+  });
+
+  /* contact form */
+  document.querySelectorAll('[data-topic]').forEach(a => a.addEventListener('click', () => { $('ft').value = a.dataset.topic; }));
+  $('cf').addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true;
+    const chk = (id, test, msg) => { const bad = !test($(id).value.trim()); $('e-' + id).textContent = bad ? msg : ''; if (bad) ok = false; };
+    chk('fn', v => v.length > 0, 'Enter your name.');
+    chk('fe', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), 'Enter a valid email address.');
+    chk('fm', v => v.length > 0, 'Add a short message.');
+    if (!ok) { $('fs').textContent = ''; return; }
+    $('fs').textContent = 'Thanks — your message is ready. Connect this form to your email service to receive it.';
+    e.target.reset();
+  });
+}
+</script>
+</body>
+</html>
